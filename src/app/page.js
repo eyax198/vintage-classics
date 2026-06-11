@@ -1,65 +1,74 @@
-import Image from "next/image";
+import Link from 'next/link';
 
-export default function Home() {
+const faits = [
+  { chiffre: '1886', label: 'Première voiture à moteur — Karl Benz' },
+  { chiffre: '500+', label: 'Modèles mythiques dans notre collection' },
+  { chiffre: '12',   label: "Pays d'origine représentés" },
+];
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
+    <>
+      {/* HERO */}
+      <section className="hero">
+        <div className="hero-inner">
+          <p className="eyebrow">Collection Automobile</p>
+          <h1 className="hero-title">
+            L&apos;âge d&apos;or<br />
+            <em>de l&apos;automobile</em>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="hero-sub">
+            Des mécaniques d&apos;exception. Des carrosseries sculptées à la main.
+            Des histoires gravées dans le chrome et l&apos;acier.
           </p>
+          <Link href="/galerie" className="btn-primary">Voir la galerie</Link>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div className="hero-rule" />
+      </section>
+
+      {/* CHIFFRES CLÉS */}
+      <section className="chiffres">
+        <div className="chiffres-grid">
+          {faits.map((f) => (
+            <div key={f.chiffre}>
+              <span className="chiffre-valeur">{f.chiffre}</span>
+              <span className="chiffre-label">{f.label}</span>
+            </div>
+          ))}
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* INTRO */}
+      <section className="intro">
+        <div className="intro-grid">
+          <div className="intro-texte">
+            <p className="eyebrow">Notre passion</p>
+            <h2>Bien plus qu&apos;une voiture</h2>
+            <div className="chrome-line" />
+            <p>
+              Chaque véhicule de collection raconte une époque — les années folles,
+              l&apos;essor industriel d&apos;après-guerre, les rallyes mythiques et les
+              carrossiers italiens qui sculptaient le métal comme de la pâte.
+            </p>
+            <p>
+              VintageClassics rassemble ces témoins d&apos;une autre ère pour les passionnés
+              qui savent lire l&apos;histoire dans un capot bombé ou une ligne de caisse parfaite.
+            </p>
+            <Link href="/galerie" className="btn-primary">Explorer la collection</Link>
+          </div>
+
+          <div className="carte-vedette">
+            <div className="carte-badge">À la une</div>
+            <div className="carte-annee-bg">1963</div>
+            <h3>Ferrari 250 GTO</h3>
+            <p className="carte-desc">
+              Considérée comme la voiture de course la plus belle jamais construite,
+              la 250 GTO est le Graal absolu des collectionneurs.
+            </p>
+            <span className="carte-tag">Italie · V12 · 3,0 L</span>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }
